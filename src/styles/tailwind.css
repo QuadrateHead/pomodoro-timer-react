@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root{
+   --white: #fff;
+	--black: #000;
+	--gray-950: #0d0d0d;
+	--gray-900: #1a1a1a;
+	--gray-800: #333;
+	--gray-600: #4d4d4d;
+	--gray-600: #666;
+	--gray-500: #808080;
+	--gray-400: #999;
+	--gray-300: #b3b3b3;
+	--gray-200: #ccc;
+	--gray-100: #e6e6e6;
+	--gray-50: #f2f2f2;
+	--red-950: #0d0404;
+	--red-900: #471515;
+	--red-800: #752323;
+	--red-600: #a33131;
+	--red-600: #d13f3f;
+	--red-500: #ff4c4c;
+	--red-400: #ff6e6e;
+	--red-300: #ff8f8f;
+	--red-200: #ffb0b0;
+	--red-100: #ffd9d9;
+	--red-50: #fff2f2;
+	--green-950: #040d06;
+	--green-900: #14401d;
+	--green-800: #216630;
+	--green-600: #2e8c43;
+	--green-600: #3db257;
+	--green-500: #4dda6c;
+	--green-400: #69e084;
+	--green-300: #89e89e;
+	--green-200: #aaf0b9;
+	--green-100: #d9fae1;
+	--green-50: #f2fff5;
+	--blue-950: #04090d;
+	--blue-900: #153047;
+	--blue-800: #234f75;
+	--blue-600: #316ea3;
+	--blue-600: #3f8dd1;
+	--blue-500: #4cacff;
+	--blue-400: #6ebbff;
+	--blue-300: #8fcbff;
+	--blue-200: #b0daff;
+	--blue-100: #d9eeff;
+	--blue-50: #f2f9ff;
+	--white-alpha-950: #fff;
+	--white-alpha-900: rgba(255, 255, 255, 0.9);
+	--white-alpha-800: rgba(255, 255, 255, 0.81);
+	--white-alpha-600: rgba(255, 255, 255, 0.71);
+	--white-alpha-600: rgba(255, 255, 255, 0.62);
+	--white-alpha-500: rgba(255, 255, 255, 0.52);
+	--white-alpha-400: rgba(255, 255, 255, 0.43);
+	--white-alpha-300: rgba(255, 255, 255, 0.33);
+	--white-alpha-200: rgba(255, 255, 255, 0.24);
+	--white-alpha-100: rgba(255, 255, 255, 0.15);
+	--white-alpha-50: rgba(255, 255, 255, 0.05);
+	--black-alpha-950: #000;
+	--black-alpha-900: rgba(0, 0, 0, 0.9);
+	--black-alpha-800: rgba(0, 0, 0, 0.81);
+	--black-alpha-600: rgba(0, 0, 0, 0.71);
+	--black-alpha-600: rgba(0, 0, 0, 0.62);
+	--black-alpha-500: rgba(0, 0, 0, 0.52);
+	--black-alpha-400: rgba(0, 0, 0, 0.43);
+	--black-alpha-300: rgba(0, 0, 0, 0.33);
+	--black-alpha-200: rgba(0, 0, 0, 0.24);
+	--black-alpha-100: rgba(0, 0, 0, 0.15);
+	--black-alpha-50: rgba(0, 0, 0, 0.05);
+	--red-alpha-950: #ff4c4c;
+	--red-alpha-900: rgba(255, 76, 76, 0.9);
+	--red-alpha-800: rgba(255, 76, 76, 0.81);
+	--red-alpha-600: rgba(255, 76, 76, 0.71);
+	--red-alpha-600: rgba(255, 76, 76, 0.62);
+	--red-alpha-500: rgba(255, 76, 76, 0.52);
+	--red-alpha-400: rgba(255, 76, 76, 0.43);
+	--red-alpha-300: rgba(255, 76, 76, 0.33);
+	--red-alpha-200: rgba(255, 76, 76, 0.24);
+	--red-alpha-100: rgba(255, 76, 76, 0.15);
+	--red-alpha-50: rgba(255, 76, 76, 0.05);
+	--green-alpha-950: #4dda6e;
+	--green-alpha-900: rgba(77, 218, 110, 0.9);
+	--green-alpha-800: rgba(77, 218, 110, 0.81);
+	--green-alpha-600: rgba(77, 218, 110, 0.71);
+	--green-alpha-600: rgba(77, 218, 110, 0.62);
+	--green-alpha-500: rgba(77, 218, 110, 0.52);
+	--green-alpha-400: rgba(77, 218, 110, 0.43);
+	--green-alpha-300: rgba(77, 218, 110, 0.33);
+	--green-alpha-200: rgba(77, 218, 110, 0.24);
+	--green-alpha-100: rgba(77, 218, 110, 0.15);
+	--green-alpha-50: rgba(77, 218, 110, 0.05);
+	--blue-alpha-950: #4cacff;
+	--blue-alpha-900: rgba(76, 172, 255, 0.9);
+	--blue-alpha-800: rgba(76, 172, 255, 0.81);
+	--blue-alpha-600: rgba(76, 172, 255, 0.71);
+	--blue-alpha-600: rgba(76, 172, 255, 0.62);
+	--blue-alpha-500: rgba(76, 172, 255, 0.52);
+	--blue-alpha-400: rgba(76, 172, 255, 0.43);
+	--blue-alpha-300: rgba(76, 172, 255, 0.33);
+	--blue-alpha-200: rgba(76, 172, 255, 0.24);
+	--blue-alpha-100: rgba(76, 172, 255, 0.15);
+	--blue-alpha-50: rgba(76, 172, 255, 0.05);
+
+
+   --color-text-primary: var(--red-900);
+   --color-bg-primary: var(--red-50);
+
+   --color-logo-primary: var(--red-900);
+   --color-logo-secondary: var(--red-100);
+
+   --color-chip-primary: var(--red-900);
+   --color-chip-secondary: var(--red-alpha-100);
+
+   --color-btn-text-primary: var(--red-900);
+   --color-btn-bg-primary: var(--red-alpha-600);
+   --color-btn-text-secondary: var(--red-900);
+   --color-btn-bg-secondary: var(--red-alpha-100);
+
+   --color-checkbox-bg: var(--black-alpha-200);
+   --color-checkbox-circle: var(--red-50);
+   --color-input-border: var(--black-alpha-100);
+   --color-menu-border: var(--black-alpha-50);
+}
+
+body{
+   background: var(--bg-primary);
+}
+
+.theme-focus{
+   --color-text-primary: var(--red-900);
+   --color-bg-primary: var(--red-50);
+
+   --color-logo-primary: var(--red-900);
+   --color-logo-secondary: var(--red-100);
+
+   --color-chip-primary: var(--red-900);
+   --color-chip-secondary: var(--red-alpha-100);
+
+   --color-btn-text-primary: var(--red-900);
+   --color-btn-bg-primary: var(--red-alpha-600);
+   --color-btn-text-secondary: var(--red-900);
+   --color-btn-bg-secondary: var(--red-alpha-100);
+
+   --color-checkbox-bg: var(--black-alpha-200);
+   --color-checkbox-circle: var(--red-50);
+   --color-input-border: var(--black-alpha-100);
+   --color-menu-border: var(--black-alpha-50);
+}
+.dark .theme-focus{
+   --color-text-primary: var(--red-50);
+   --color-bg-primary: var(--red-950);
+   
+   --color-logo-primary: var(--red-50);
+   --color-logo-secondary: var(--red-900);
+
+   --color-chip-primary: var(--red-50);
+   --color-chip-secondary: var(--red-alpha-100);
+
+   --color-btn-text-primary: var(--red-50);
+   --color-btn-bg-primary: var(--red-alpha-600);
+   --color-btn-text-secondary: var(--red-50);
+   --color-btn-bg-secondary: var(--red-alpha-100);
+
+   --color-checkbox-bg: var(--white-alpha-200);
+   --color-checkbox-circle: var(--red-950);
+   --color-input-border: var(--white-alpha-100);
+   --color-menu-border: var(--white-alpha-50);
+}
+
+.theme-short-break{
+   --color-text-primary: var(--green-900);
+   --color-bg-primary: var(--green-50);
+
+   --color-logo-primary: var(--green-900);
+   --color-logo-secondary: var(--green-100);
+
+   --color-chip-primary: var(--green-900);
+   --color-chip-secondary: var(--green-alpha-100);
+
+   --color-btn-text-primary: var(--green-900);
+   --color-btn-bg-primary: var(--green-alpha-600);
+   --color-btn-text-secondary: var(--green-900);
+   --color-btn-bg-secondary: var(--green-alpha-100);
+
+   --color-checkbox-bg: var(--black-alpha-200);
+   --color-checkbox-circle: var(--green-50);
+   --color-input-border: var(--black-alpha-100);
+   --color-menu-border: var(--black-alpha-50);
+}
+.dark .theme-short-break{
+   --color-text-primary: var(--green-50);
+   --color-bg-primary: var(--green-950);
+   
+   --color-logo-primary: var(--green-50);
+   --color-logo-secondary: var(--green-900);
+
+   --color-chip-primary: var(--green-50);
+   --color-chip-secondary: var(--green-alpha-100);
+
+   --color-btn-text-primary: var(--green-50);
+   --color-btn-bg-primary: var(--green-alpha-600);
+   --color-btn-text-secondary: var(--green-50);
+   --color-btn-bg-secondary: var(--green-alpha-100);
+
+   --color-checkbox-bg: var(--white-alpha-200);
+   --color-checkbox-circle: var(--green-950);
+   --color-input-border: var(--white-alpha-100);
+   --color-menu-border: var(--white-alpha-50);
+}
+
+.theme-long-break{
+   --color-text-primary: var(--blue-900);
+   --color-bg-primary: var(--blue-50);
+
+   --color-logo-primary: var(--blue-900);
+   --color-logo-secondary: var(--blue-100);
+
+   --color-chip-primary: var(--blue-900);
+   --color-chip-secondary: var(--blue-alpha-100);
+
+   --color-btn-text-primary: var(--blue-900);
+   --color-btn-bg-primary: var(--blue-alpha-600);
+   --color-btn-text-secondary: var(--blue-900);
+   --color-btn-bg-secondary: var(--blue-alpha-100);
+
+   --color-checkbox-bg: var(--black-alpha-200);
+   --color-checkbox-circle: var(--blue-50);
+   --color-input-border: var(--black-alpha-100);
+   --color-menu-border: var(--black-alpha-50);
+}
+.dark .theme-long-break{
+   --color-text-primary: var(--blue-50);
+   --color-bg-primary: var(--blue-950);
+   
+   --color-logo-primary: var(--blue-50);
+   --color-logo-secondary: var(--blue-900);
+
+   --color-chip-primary: var(--blue-50);
+   --color-chip-secondary: var(--blue-alpha-100);
+
+   --color-btn-text-primary: var(--blue-50);
+   --color-btn-bg-primary: var(--blue-alpha-600);
+   --color-btn-text-secondary: var(--blue-50);
+   --color-btn-bg-secondary: var(--blue-alpha-100);
+
+   --color-checkbox-bg: var(--white-alpha-200);
+   --color-checkbox-circle: var(--blue-950);
+   --color-input-border: var(--white-alpha-100);
+   --color-menu-border: var(--white-alpha-50);
+}
+
+@theme { 
+
+   --font-font: "Roboto Flex", sans-serif;
+   --font-second: "Roboto", sans-serif;
+
+   --color-text-primary: var(--color-text-primary);
+   --color-bg-primary: var(--color-bg-primary);
+
+   --color-logo-primary: var(--color-logo-primary);
+   --color-logo-secondary: var(--color-logo-secondary);
+
+   --color-chip-primary: var(--color-chip-primary);
+   --color-chip-secondary: var(--color-chip-secondary);
+
+   --color-btn-text-primary: var(--color-btn-text-primary);
+   --color-btn-bg-primary: var(--color-btn-bg-primary);
+   --color-btn-text-secondary: var(--color-btn-text-secondary);
+   --color-btn-bg-secondary: var(--color-btn-bg-secondary);
+
+   --color-checkbox-bg: var(--color-checkbox-bg);
+   --color-checkbox-circle: var(--color-checkbox-circle);
+   --color-input-border: var(--color-input-border);
+   --color-menu-border: var(--color-menu-border);
+}

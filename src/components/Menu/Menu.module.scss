@@ -1,0 +1,47 @@
+@use "../../styles/tools/" as *;
+.menu{
+   position: absolute;
+   left: 0;
+   bottom: calc(100% + 8px);
+
+   @include coloumn(0);
+   border: 1px solid var(--color-menu-border);
+   box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.19), 0 1px 6px 0 rgba(0, 0, 0, 0.04);
+   border-radius: toRem(12);
+}
+.menuItem{
+   @include align-center;
+   gap: toRem(8);
+   padding: toRem(12); 
+   cursor: pointer;
+}
+.text{
+   @include align-center;
+   gap: toRem(8);
+   flex-grow: 1;
+}
+.icon{
+   width: toRem(24);
+   height: toRem(24);
+}
+.name{
+   
+}
+.shortcut{
+   @include align-center;
+   gap: toRem(2);
+   opacity: 0.5;
+}
+.button{
+   @include center;
+
+   text-transform: capitalize;
+   border: 1px solid var(--color-text-primary) ;
+   border-radius: toRem(4);
+   padding-inline: toRem(4);
+
+   letter-spacing: 0.01em;
+}
+.plus{
+
+}

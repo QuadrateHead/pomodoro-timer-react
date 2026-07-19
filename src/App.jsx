@@ -1,0 +1,155 @@
+import { useCallback, useEffect, useMemo, useState } from "react"
+import Button from "./elements/Button";
+import Icons from "./elements/Icons";
+import Chip from "./components/Chip";
+import Menu from "./components/Menu/Menu";
+import Preferences from "./components/Preferences/Preferences";
+import { SettingsContext } from "./context/SettingsContext";
+function App() {
+  const themes = ["focus" , "short-break" , "long-break"];
+  const [currentThemeIndex, setCurrentThemeIndex] = useState(0);
+
+  const [isRunning, setIsRunning] = useState(false);
+
+  const [focusTime, setFocusTime] = useState(25);
+  const [shortBreakTime, setShortBreakTime] = useState(5);
+  const [longBreakTime, setLongBreakTime] = useState(25);
+
+  const times = [focusTime, shortBreakTime, longBreakTime];
+  const [secondsLeft, setSecondsLeft] = useState(focusTime * 60);
+
+  const [completedPomodoros, setCompletedPomodoros] = useState(0);
+  const [pomodorosUntilLongBreak, setPomodorosUntilLongBreak] = useState(4);
+
+  const [isNotif, setIsNotif] = useState(true);
+  const [isAutoResume, setIsAutoResume] = useState(false);
+  const notifyTimerComplete = (message) => { //accept message
+    if (!("Notification" in window)) return; //Check if the browser supports it
+
+    if (Notification.permission === "granted") {
+      new Notification("Pomodoro Timer", { body: message });
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission().then((permission) => {
+        if (permission === "granted") {
+          new Notification("Pomodoro Timer", { body: message });
+        }
+      });
+    }
+  };
+  const goToTheme = (themeName) => {
+    const nextIndex = themes.indexOf(themeName);
+    const nextTimeOpts = [focusTime, shortBreakTime, longBreakTime];
+    const nextTimeValue = nextTimeOpts[nextIndex];
+    setCurrentThemeIndex(nextIndex);
+    setSecondsLeft(nextTimeValue * 60);
+    
+  };
+
+  const onTimerComplete = (isCalled) => {
+    const currentTheme = themes[currentThemeIndex];
+    isNotif && !isCalled && notifyTimerComplete(`${currentTheme.replace("-"," ")} is finnished`);
+    if(isAutoResume || isCalled){
+      if (currentTheme === "focus") {
+        const nextCompleted = completedPomodoros + 1;
+        setCompletedPomodoros(nextCompleted);
+        goToTheme(nextCompleted % pomodorosUntilLongBreak === 0 ? "long-break" : "short-break");
+      } else {
+        goToTheme("focus");
+      }
+    }
+  };
+
+  useEffect(()=> {
+    let timerInterval = null;
+    if (isRunning && secondsLeft > 0){
+      timerInterval = setInterval(() => {
+        setSecondsLeft((prevSeconds) => prevSeconds - 1);
+      }, 1000);
+    } else if  (secondsLeft === 0){
+        clearInterval(timerInterval);
+        onTimerComplete(false);
+    }
+    return () => clearInterval(timerInterval);
+  }, [isRunning, secondsLeft, currentThemeIndex, focusTime, shortBreakTime, longBreakTime]);
+
+  useEffect(() => {
+    setSecondsLeft(times[currentThemeIndex] * 60);
+  }, [focusTime, shortBreakTime, longBreakTime]);
+
+
+  const [darkMode, setDarkMode] = useState(false);
+  useEffect(() => {
+    if (darkMode){
+        document.body.classList.add("dark");
+    } else{
+        document.body.classList.remove("dark");
+    }
+    return () => document.body.classList.remove("dark");
+  }, [darkMode])
+
+
+  const handleIconChange = useMemo(() => {
+    return !isRunning ? "play" : "pause"
+  }, [isRunning])
+
+  const onNextTimerChange = () =>{
+    onTimerComplete(true);
+  }
+
+
+  const [isMenuOpened, setIsMenuOpened] = useState(false);
+  const handleMenu = () =>{
+    isMenuOpened ? setIsMenuOpened(false) : setIsMenuOpened(true);
+  }
+  const [isSettingsOpened, setIsSettingsOpened] = useState(false);
+  const onSettings = useCallback(() => {
+      setIsSettingsOpened(prev => !prev);
+  }, []);
+
+  const settingContext = useMemo(() => ({
+    onSettings,
+    darkMode,
+    setDarkMode,
+    focusTime,
+    shortBreakTime,
+    longBreakTime,
+    setFocusTime,
+    setShortBreakTime,
+    setLongBreakTime,
+    pomodorosUntilLongBreak,
+    setPomodorosUntilLongBreak,
+    isNotif,
+    setIsNotif,
+    isAutoResume,
+    setIsAutoResume
+  }), [darkMode, focusTime, shortBreakTime, longBreakTime, pomodorosUntilLongBreak, isNotif, isAutoResume]);
+  //document.body.classList.add("dark")
+  return (
+    <SettingsContext.Provider 
+    value={settingContext}>
+      <div className={`theme-${themes[currentThemeIndex]} flex flex-col items-center justify-center w-full h-dvh gap-8
+        w-full h-dvh bg-bg-primary`}>
+          <Chip timerState={themes[currentThemeIndex]} />
+          <div className={`${isRunning ? "timer--running" : "timer--paused"} text-text-primary`}><p>{`${Math.trunc(secondsLeft/60)}`.padStart(2, "0")}</p><p>{`${secondsLeft % 60}`.padStart(2, "0")}</p></div>
+          <div className="flex items-center gap-2">
+              <div className="bg-btn-bg-secondary relative text-btn-text-secondary p-6 rounded-3xl cursor-pointer" 
+              onClick={handleMenu} >
+                  <Icons className="w-8 h-8" icon="ellipsis" />
+                  {isMenuOpened && <Menu onSettings={onSettings}></Menu>}
+              </div>
+              <button className="bg-btn-bg-primary text-btn-text-primary py-8 px-12 rounded-4xl cursor-pointer" 
+                onClick={() => isRunning ? setIsRunning(false) : setIsRunning(true)}>
+                  <Icons className="w-8 h-8" icon={handleIconChange} />
+              </button>
+              <button className="bg-btn-bg-secondary text-btn-text-secondary p-6 rounded-3xl cursor-pointer" 
+                onClick={onNextTimerChange}>
+                  <Icons className="w-8 h-8" icon="next" />
+              </button>
+          </div>
+          {isSettingsOpened && <Preferences onSettings={onSettings} />}
+        </div>
+    </SettingsContext.Provider>
+  )
+}
+
+export default App

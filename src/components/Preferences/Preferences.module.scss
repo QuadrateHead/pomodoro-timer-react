@@ -15,7 +15,8 @@
    inset: auto;
    z-index: 999;
 
-   width: toRem(448);
+   max-width: clamp(toRem(300), toRem(448), toRem(448));
+   min-width: toRem(300px);
    box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.19), 0 1px 6px 0 rgba(0, 0, 0, 0.04);
    border-radius: toRem(24);
 }

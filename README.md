@@ -1,6 +1,10 @@
 # ⏰ Pomo - Pomodoro Timer App Prototype (v 0.1.0) (Community)  
 
+# Link: [Pomodoro Timer](https://quadratehead.github.io/pomodoro-timer-react/)
 
+**Pomo** is a clean, distraction-free Pomodoro timer that helps you stay focused through structured work and break cycles. Customize your focus length, short and long breaks, and how many sessions until a longer rest — with dark mode, desktop notifications, and auto-resume, all wrapped in a calming, color-coded interface that shifts with your current session.
+
+**Stack**: HTML, CSS(`SCSS and TailwindCSS`), JS, React(`Hooks, LocalStorage, Components and Elements, utils and Context`)
 
 # React + Vite
 

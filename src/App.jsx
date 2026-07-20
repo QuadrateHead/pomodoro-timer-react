@@ -12,18 +12,18 @@ function App() {
 
   const [isRunning, setIsRunning] = useLocalStorage("isRunning", false);
 
+  const [darkMode, setDarkMode] = useLocalStorage("darkMode", null);
   const [focusTime, setFocusTime] = useLocalStorage("focusTime", 25);
   const [shortBreakTime, setShortBreakTime] = useLocalStorage("shortBreakTime", 5);
   const [longBreakTime, setLongBreakTime] = useLocalStorage("longBreakTime", 25);
+  const [completedPomodoros, setCompletedPomodoros] = useState(0);
+  const [pomodorosUntilLongBreak, setPomodorosUntilLongBreak] = useLocalStorage("pomodorosUntilLongBreak", 4);
+  const [isNotif, setIsNotif] = useLocalStorage("isNotif", false);
+  const [isAutoResume, setIsAutoResume] = useLocalStorage("isAutoResume", false);
 
   const times = [focusTime, shortBreakTime, longBreakTime];
   const [secondsLeft, setSecondsLeft] = useLocalStorage("secondsLeft", focusTime * 60);
 
-  const [completedPomodoros, setCompletedPomodoros] = useState(0);
-  const [pomodorosUntilLongBreak, setPomodorosUntilLongBreak] = useLocalStorage("pomodorosUntilLongBreak", 4);
-
-  const [isNotif, setIsNotif] = useLocalStorage("isNotif", false);
-  const [isAutoResume, setIsAutoResume] = useLocalStorage("isAutoResume", false);
   const notifyTimerComplete = (message) => { //accept message
     if (!("Notification" in window)) return; //Check if the browser supports it
 
@@ -60,6 +60,8 @@ function App() {
     }
   };
 
+
+
   useEffect(()=> {
     let timerInterval = null;
     if (isRunning && secondsLeft > 0){
@@ -78,9 +80,6 @@ function App() {
       setSecondsLeft(times[currentThemeIndex] * 60);
     }
   }, [focusTime, shortBreakTime, longBreakTime]);
-
-
-  const [darkMode, setDarkMode] = useLocalStorage("darkMode", null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -106,6 +105,18 @@ function App() {
     return () => document.body.classList.remove("dark");
   }, [darkMode])
 
+  useEffect(() => {
+      const theme = themes[currentThemeIndex];
+      const mode = darkMode ? "dark" : "light";
+      const faviconPath = `public/favicon-${theme}-${mode}.svg`;
+      let link = document.querySelector("link[rel='icon']");
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
+      }
+      link.href = faviconPath;
+  }, [currentThemeIndex, darkMode])
 
   const handleIconChange = useMemo(() => {
     return !isRunning ? "play" : "pause"

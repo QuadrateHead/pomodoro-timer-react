@@ -5,6 +5,7 @@ import Chip from "./components/Chip";
 import Menu from "./components/Menu/Menu";
 import Preferences from "./components/Preferences/Preferences";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
+import {useKeyboardShortcut} from "./hooks/useKeyboardShortcut.js"
 import { SettingsContext } from "./context/SettingsContext";
 function App() {
   const themes = ["focus" , "short-break" , "long-break"];
@@ -45,7 +46,6 @@ function App() {
     setSecondsLeft(nextTimeValue * 60);
     
   };
-
   const onTimerComplete = (isCalled) => {
     const currentTheme = themes[currentThemeIndex];
     isNotif && !isCalled && notifyTimerComplete(`${currentTheme.replace("-"," ")} is finnished`);
@@ -60,8 +60,7 @@ function App() {
     }
   };
 
-
-
+  //Timer
   useEffect(()=> {
     let timerInterval = null;
     if (isRunning && secondsLeft > 0){
@@ -80,7 +79,7 @@ function App() {
       setSecondsLeft(times[currentThemeIndex] * 60);
     }
   }, [focusTime, shortBreakTime, longBreakTime]);
-
+  //Dark mode handler
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -95,7 +94,7 @@ function App() {
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, [darkMode, setDarkMode]);
-
+  //Dark mode application
   useEffect(() => {
     if (darkMode){
         document.body.classList.add("dark");
@@ -104,6 +103,10 @@ function App() {
     }
     return () => document.body.classList.remove("dark");
   }, [darkMode])
+  //ShortCut handler
+  useKeyboardShortcut({ ctrl: true, key: "p" }, () => {
+    onSettings();
+  });
 
   useEffect(() => {
       const theme = themes[currentThemeIndex];

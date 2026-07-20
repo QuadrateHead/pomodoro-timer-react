@@ -108,7 +108,7 @@ function App() {
   useEffect(() => {
       const theme = themes[currentThemeIndex];
       const mode = darkMode ? "dark" : "light";
-      const faviconPath = `public/favicon-${theme}-${mode}.svg`;
+      const faviconPath = `./favicon-${theme}-${mode}.svg`;
       let link = document.querySelector("link[rel='icon']");
       if (!link) {
         link = document.createElement("link");

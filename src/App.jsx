@@ -4,25 +4,26 @@ import Icons from "./elements/Icons";
 import Chip from "./components/Chip";
 import Menu from "./components/Menu/Menu";
 import Preferences from "./components/Preferences/Preferences";
+import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { SettingsContext } from "./context/SettingsContext";
 function App() {
   const themes = ["focus" , "short-break" , "long-break"];
-  const [currentThemeIndex, setCurrentThemeIndex] = useState(0);
+  const [currentThemeIndex, setCurrentThemeIndex] = useLocalStorage("currentThemeIndex", 0);
 
-  const [isRunning, setIsRunning] = useState(false);
+  const [isRunning, setIsRunning] = useLocalStorage("isRunning", false);
 
-  const [focusTime, setFocusTime] = useState(25);
-  const [shortBreakTime, setShortBreakTime] = useState(5);
-  const [longBreakTime, setLongBreakTime] = useState(25);
+  const [focusTime, setFocusTime] = useLocalStorage("focusTime", 25);
+  const [shortBreakTime, setShortBreakTime] = useLocalStorage("shortBreakTime", 5);
+  const [longBreakTime, setLongBreakTime] = useLocalStorage("longBreakTime", 25);
 
   const times = [focusTime, shortBreakTime, longBreakTime];
-  const [secondsLeft, setSecondsLeft] = useState(focusTime * 60);
+  const [secondsLeft, setSecondsLeft] = useLocalStorage("secondsLeft", focusTime * 60);
 
   const [completedPomodoros, setCompletedPomodoros] = useState(0);
-  const [pomodorosUntilLongBreak, setPomodorosUntilLongBreak] = useState(4);
+  const [pomodorosUntilLongBreak, setPomodorosUntilLongBreak] = useLocalStorage("pomodorosUntilLongBreak", 4);
 
-  const [isNotif, setIsNotif] = useState(true);
-  const [isAutoResume, setIsAutoResume] = useState(false);
+  const [isNotif, setIsNotif] = useLocalStorage("isNotif", false);
+  const [isAutoResume, setIsAutoResume] = useLocalStorage("isAutoResume", false);
   const notifyTimerComplete = (message) => { //accept message
     if (!("Notification" in window)) return; //Check if the browser supports it
 
@@ -73,11 +74,29 @@ function App() {
   }, [isRunning, secondsLeft, currentThemeIndex, focusTime, shortBreakTime, longBreakTime]);
 
   useEffect(() => {
-    setSecondsLeft(times[currentThemeIndex] * 60);
+    if(!isRunning) {
+      setSecondsLeft(times[currentThemeIndex] * 60);
+    }
   }, [focusTime, shortBreakTime, longBreakTime]);
 
 
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useLocalStorage("darkMode", null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    if (darkMode === null) {
+      setDarkMode(mediaQuery.matches);
+    };
+    const handleChange = (e) => {
+      if (darkMode === null) {
+        setDarkMode(e.matches);
+      }
+    };
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [darkMode, setDarkMode]);
+
   useEffect(() => {
     if (darkMode){
         document.body.classList.add("dark");

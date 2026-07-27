@@ -1,4 +1,4 @@
-export const getStorageItem = (key, fallback = null) =>{
+export function getStorageItem<T> (key: string, fallback:T | null = null){
    try{
       const raw = localStorage.getItem(key);
       if(raw === null) return fallback;
@@ -8,7 +8,7 @@ export const getStorageItem = (key, fallback = null) =>{
       return fallback;
    }
 }
-export const setStorageItem = (key, value) =>{
+export function setStorageItem<T> (key: string, value:T):boolean{
    try{
       localStorage.setItem(key, JSON.stringify(value));
       return true;
@@ -17,7 +17,7 @@ export const setStorageItem = (key, value) =>{
       return false;
    }
 }
-export const removeStorageItem = (key) =>{
+export const removeStorageItem = (key: string) =>{
    try{
       localStorage.removeItem(key);
       return true;

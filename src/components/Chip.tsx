@@ -1,7 +1,6 @@
-import React from 'react'
 import Icons from '../elements/Icons'
 import { memo } from 'react'
-const Chip = ({timerState}) => {
+const Chip = ({timerState = ""}) => {
   return (
     <div className='flex items-center gap-2 px-4 py-2 
     bg-chip-secondary border-chip-primary border-2 border-solid rounded-full'>

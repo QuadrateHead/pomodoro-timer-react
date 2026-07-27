@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import Button from "./elements/Button";
-import Icons from "./elements/Icons";
-import Chip from "./components/Chip";
-import Menu from "./components/Menu/Menu";
-import Preferences from "./components/Preferences/Preferences";
-import { useLocalStorage } from "./hooks/useLocalStorage.js";
-import {useKeyboardShortcut} from "./hooks/useKeyboardShortcut.js"
-import { SettingsContext } from "./context/SettingsContext";
+import Icons from "./elements/Icons.tsx";
+import Chip from "./components/Chip.tsx";
+import Menu from "./components/Menu/Menu.tsx";
+import Preferences from "./components/Preferences/Preferences.tsx";
+import { useLocalStorage } from "./hooks/useLocalStorage.ts";
+import {useKeyboardShortcut} from "./hooks/useKeyboardShortcut.ts"
+import { SettingsContext } from "./context/SettingsContext.ts";
+import type {SettingsContextType} from "./context/SettingsContext.ts"
 function App() {
   const themes = ["focus" , "short-break" , "long-break"];
   const [currentThemeIndex, setCurrentThemeIndex] = useLocalStorage("currentThemeIndex", 0);
 
   const [isRunning, setIsRunning] = useLocalStorage("isRunning", false);
 
-  const [darkMode, setDarkMode] = useLocalStorage("darkMode", null);
+  const [darkMode, setDarkMode] = useLocalStorage<boolean | null>("darkMode", null);
   const [focusTime, setFocusTime] = useLocalStorage("focusTime", 25);
   const [shortBreakTime, setShortBreakTime] = useLocalStorage("shortBreakTime", 5);
   const [longBreakTime, setLongBreakTime] = useLocalStorage("longBreakTime", 25);
@@ -25,7 +25,7 @@ function App() {
   const times = [focusTime, shortBreakTime, longBreakTime];
   const [secondsLeft, setSecondsLeft] = useLocalStorage("secondsLeft", focusTime * 60);
 
-  const notifyTimerComplete = (message) => { //accept message
+  const notifyTimerComplete = (message:string) => { //accept message
     if (!("Notification" in window)) return; //Check if the browser supports it
 
     if (Notification.permission === "granted") {
@@ -38,7 +38,7 @@ function App() {
       });
     }
   };
-  const goToTheme = (themeName) => {
+  const goToTheme = (themeName: string) => {
     const nextIndex = themes.indexOf(themeName);
     const nextTimeOpts = [focusTime, shortBreakTime, longBreakTime];
     const nextTimeValue = nextTimeOpts[nextIndex];
@@ -46,7 +46,7 @@ function App() {
     setSecondsLeft(nextTimeValue * 60);
     
   };
-  const onTimerComplete = (isCalled) => {
+  const onTimerComplete = (isCalled:boolean) => {
     const currentTheme = themes[currentThemeIndex];
     isNotif && !isCalled && notifyTimerComplete(`${currentTheme.replace("-"," ")} is finnished`);
     if(isAutoResume || isCalled){
@@ -62,10 +62,10 @@ function App() {
 
   //Timer
   useEffect(()=> {
-    let timerInterval = null;
+    let timerInterval: ReturnType<typeof setInterval> | undefined = undefined;
     if (isRunning && secondsLeft > 0){
       timerInterval = setInterval(() => {
-        setSecondsLeft((prevSeconds) => prevSeconds - 1);
+        setSecondsLeft((prevSeconds:number) => prevSeconds - 1);
       }, 1000);
     } else if  (secondsLeft === 0){
         clearInterval(timerInterval);
@@ -86,7 +86,7 @@ function App() {
     if (darkMode === null) {
       setDarkMode(mediaQuery.matches);
     };
-    const handleChange = (e) => {
+    const handleChange = (e: MediaQueryListEvent) => {
       if (darkMode === null) {
         setDarkMode(e.matches);
       }
@@ -112,7 +112,7 @@ function App() {
       const theme = themes[currentThemeIndex];
       const mode = darkMode ? "dark" : "light";
       const faviconPath = `./favicon-${theme}-${mode}.svg`;
-      let link = document.querySelector("link[rel='icon']");
+      let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
       if (!link) {
         link = document.createElement("link");
         link.rel = "icon";
@@ -139,7 +139,7 @@ function App() {
       setIsSettingsOpened(prev => !prev);
   }, []);
 
-  const settingContext = useMemo(() => ({
+  const settingContext: SettingsContextType = useMemo(() => ({
     onSettings,
     darkMode,
     setDarkMode,
@@ -160,8 +160,7 @@ function App() {
   return (
     <SettingsContext.Provider 
     value={settingContext}>
-      <div className={`theme-${themes[currentThemeIndex]} flex flex-col items-center justify-center w-full h-dvh gap-8
-        w-full h-dvh bg-bg-primary`}>
+      <div className={`theme-${themes[currentThemeIndex]} flex flex-col items-center justify-center w-full h-dvh gap-8 bg-bg-primary`}>
           <Chip timerState={themes[currentThemeIndex]} />
           <div className={`${isRunning ? "timer--running" : "timer--paused"} text-text-primary`}><p>{`${Math.trunc(secondsLeft/60)}`.padStart(2, "0")}</p><p>{`${secondsLeft % 60}`.padStart(2, "0")}</p></div>
           <div className="flex items-center gap-2">
@@ -179,7 +178,7 @@ function App() {
                   <Icons className="w-8 h-8" icon="next" />
               </button>
           </div>
-          {isSettingsOpened && <Preferences onSettings={onSettings} />}
+          {isSettingsOpened && <Preferences />}
         </div>
     </SettingsContext.Provider>
   )

@@ -1,12 +1,16 @@
-import React, { memo } from 'react'
-import Icons from '../../elements/Icons'
+import React from 'react'
+import Icons from '../../elements/Icons.tsx'
 import styles from "./Menu.module.scss"
 
-const Menu = ({onSettings}) => {
+interface MenuProps {
+   onSettings: () => void
+}
+
+const Menu = ({onSettings}: MenuProps) => {
   const firstButton = "ctrl";
   const secondButton = ["s" , "p", "c"]
   return (
-    <div className={`bg-bg-primary py-2 w-[250px] ${styles.menu}`}>
+    <div className={`bg-bg-primary py-2 w-62.5 ${styles.menu}`}>
       <div className={styles.menuItem}>
          <div className={styles.text}>
             <Icons className={styles.icon} icon="chartbar" />
